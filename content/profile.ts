@@ -14,7 +14,7 @@ export const profile = {
   cv: 'Moataz_Maher_CV.pdf',
   available: 'Open to remote roles and freelance projects',
   about: [
-    'Hi, I\'m Moataz. By day I\'m a full stack engineer at <a href="https://www.novomind.com/en/">novomind</a>, a German software company, where I\'ve worked since 2022 on everything from an AI platform\'s API gateway to marketplace integrations for Amazon and eBay.',
+    'Hi, I\'m Moataz. By day I\'m a full stack engineer at <a href="https://www.novomind.com/en/">novomind</a>, a German software company, where I\'ve worked since 2022 on everything from an agentic AI platform to marketplace integrations for Amazon and eBay.',
     'Outside work I build complete systems for small businesses, usually on my own: a factory ERP, an online store, a training platform with payments and live video. I like the whole trip, from the first Figma screen to the server it runs on and the backup email that lands every night.',
   ],
 }
@@ -36,8 +36,10 @@ export const job = {
     {
       name: 'AI Platform',
       points: [
-        'Built and maintain the Spring WebFlux API gateway: the single front door for all traffic to an agentic AI platform used by enterprise clients.',
+        'Maintain the Spring WebFlux API gateway: the single front door for all traffic to an agentic AI platform used by enterprise clients.',
+        'Built the platform\'s public help center service.',
         'Built a generic accounting service on RabbitMQ, integrated with novomind\'s products, and Redis caching in front of slow Azure calls.',
+        'Ship features and fix bugs across the platform, and take my turn on the weekly support rotation, handling production incidents.',
       ],
     },
     {
