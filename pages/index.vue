@@ -154,7 +154,7 @@ useHead({
     { property: 'og:title', content: 'Moataz Maher · Full Stack Engineer' },
     { property: 'og:description', content: 'Java and Spring Boot backends, Angular and Nuxt frontends. Full stack engineer at novomind.' },
     { property: 'og:type', content: 'website' },
-    { property: 'og:image', content: 'https://moatazmaher1998.github.io/my-portfolio/moataz.jpg' },
+    { property: 'og:image', content: 'https://mmaher.cloud/moataz.jpg' },
     { name: 'twitter:card', content: 'summary' },
   ],
 })

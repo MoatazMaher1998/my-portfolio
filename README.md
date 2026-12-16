@@ -1,6 +1,6 @@
 # Moataz Maher · portfolio
 
-Live: https://moatazmaher1998.github.io/my-portfolio/
+Live: https://mmaher.cloud
 
 A static Nuxt 3 site. All text lives in `content/profile.ts`; the page is `pages/index.vue`, styles in `assets/main.css`.
 

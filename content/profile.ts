@@ -10,6 +10,7 @@ export const profile = {
   email: 'moatazmaher1998@gmail.com',
   linkedin: 'https://www.linkedin.com/in/moataz-maher-58a2b8146/',
   github: 'https://github.com/MoatazMaher1998',
+  website: 'https://mmaher.cloud',
   cv: 'Moataz_Maher_CV.pdf',
   available: 'Open to remote roles and freelance projects',
   about: [

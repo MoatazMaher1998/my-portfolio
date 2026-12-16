@@ -34,9 +34,8 @@ jobs:
       - name: Generate static site
         run: npm run generate
         env:
-          # Set to your repo name if NOT using a custom domain
-          # e.g. NUXT_APP_BASE_URL=/moataz-maher-portfolio/
-          NUXT_APP_BASE_URL: /my-portfolio/
+          # Served from the custom domain mmaher.cloud (see public/CNAME)
+          NUXT_APP_BASE_URL: /
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
