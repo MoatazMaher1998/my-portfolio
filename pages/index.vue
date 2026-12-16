@@ -14,12 +14,14 @@
 
       <nav class="toc" aria-label="Sections">
         <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
+        <a href="#projects">Freelance work</a>
         <a href="#toolbox">Toolbox</a>
+        <a href="#how-i-work">How I work</a>
         <a href="#off-the-clock">Off the clock</a>
       </nav>
 
       <p class="status"><span class="dot" aria-hidden="true" />{{ profile.available }}</p>
+      <p><a class="btn" :href="`mailto:${profile.email}`">Email me</a></p>
 
       <ul class="contact">
         <li><a :href="`mailto:${profile.email}`">✉ {{ profile.email }}</a></li>
@@ -27,7 +29,7 @@
         <li><a :href="profile.github" target="_blank" rel="noopener">GitHub ↗</a></li>
         <li><a :href="asset(profile.cv)" target="_blank">CV (PDF) ↗</a></li>
       </ul>
-      <p class="where">{{ profile.location }} · {{ profile.timezone }}</p>
+      <p class="where">{{ profile.location }} · {{ profile.timezone }}<br>{{ profile.languages }}</p>
     </header>
 
     <main class="main">
@@ -65,8 +67,8 @@
       </section>
 
       <section id="projects" aria-labelledby="h-proj">
-        <h2 id="h-proj">Things I've built on the side</h2>
-        <article v-for="p in projects" :key="p.name" class="card project">
+        <h2 id="h-proj">Freelance and contract work</h2>
+        <article v-for="p in projects.filter(x => !x.compact)" :key="p.name" class="card project">
           <header>
             <h3>
               <a v-if="p.link" :href="p.link.href" target="_blank" rel="noopener">{{ p.name }} ↗</a>
@@ -76,11 +78,10 @@
           </header>
           <p class="lead">{{ p.summary }}</p>
           <figure v-if="p.image" class="shot">
-            <a v-if="p.link" :href="p.link.href" target="_blank" rel="noopener">
-              <img :src="asset(p.image.src)" :alt="p.image.alt" loading="lazy" width="1200" height="740">
+            <a :href="p.link ? p.link.href : asset(p.image.src)" target="_blank" rel="noopener" :title="p.link ? `Open ${p.link.label}` : 'Open full size'">
+              <img :src="asset(p.image.src)" :alt="p.image.alt" loading="lazy" width="1200" :height="p.image.wide ? 234 : 740">
             </a>
-            <img v-else :src="asset(p.image.src)" :alt="p.image.alt" loading="lazy" width="1200" height="740">
-            <figcaption>{{ p.image.caption }}</figcaption>
+            <figcaption>{{ p.image.caption }}<template v-if="!p.link"> Click to open full size.</template></figcaption>
           </figure>
           <ul>
             <li v-for="pt in p.points" :key="pt">{{ pt }}</li>
@@ -88,11 +89,20 @@
           <p class="chips">
             <span v-for="s in p.stack" :key="s" class="chip">{{ s }}</span>
           </p>
-          <p v-if="p.link || p.note" class="foot">
-            <a v-if="p.link" :href="p.link.href" target="_blank" rel="noopener">Visit {{ p.link.label }} ↗</a>
-            <span v-if="p.note" class="note">{{ p.note }}</span>
-          </p>
+          <p v-if="p.note" class="foot note">{{ p.note }}</p>
         </article>
+
+        <h3 class="also-title">Smaller engagements</h3>
+        <ul class="also">
+          <li v-for="p in projects.filter(x => x.compact)" :key="p.name">
+            <p class="also-head">
+              <a v-if="p.link" :href="p.link.href" target="_blank" rel="noopener"><strong>{{ p.name }} ↗</strong></a>
+              <strong v-else>{{ p.name }}</strong>
+              <span class="meta"> · {{ p.role }} · <span class="nowrap">{{ p.period }}</span></span>
+            </p>
+            <p class="also-body">{{ p.summary }} {{ p.points[0] }}</p>
+          </li>
+        </ul>
       </section>
 
       <section id="toolbox" aria-labelledby="h-tools">
@@ -102,16 +112,21 @@
             <dt>{{ s.group }}</dt>
             <dd>{{ s.items }}</dd>
           </template>
+          <dt>Education</dt>
+          <dd>{{ education }}</dd>
         </dl>
-        <p class="aside">{{ approach }}</p>
-        <p class="aside">{{ education }}</p>
+      </section>
+
+      <section id="how-i-work" aria-labelledby="h-how">
+        <h2 id="h-how">How I work</h2>
+        <p v-for="a in approach" :key="a" class="prose">{{ a }}</p>
       </section>
 
       <section id="off-the-clock" aria-labelledby="h-off">
         <h2 id="h-off">{{ outside.title }}</h2>
         <p>{{ outside.text }}</p>
         <div class="photos">
-          <img v-for="ph in outside.photos" :key="ph.src" :src="asset(ph.src)" :alt="ph.alt" loading="lazy">
+          <img v-for="ph in outside.photos" :key="ph.src" :src="asset(ph.src)" :alt="ph.alt" loading="lazy" width="640" height="480">
         </div>
       </section>
 
@@ -139,6 +154,8 @@ useHead({
     { property: 'og:title', content: 'Moataz Maher · Full Stack Engineer' },
     { property: 'og:description', content: 'Java and Spring Boot backends, Angular and Nuxt frontends. Full stack engineer at novomind.' },
     { property: 'og:type', content: 'website' },
+    { property: 'og:image', content: 'https://moatazmaher1998.github.io/my-portfolio/moataz.jpg' },
+    { name: 'twitter:card', content: 'summary' },
   ],
 })
 </script>

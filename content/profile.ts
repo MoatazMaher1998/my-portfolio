@@ -3,9 +3,10 @@
 export const profile = {
   name: 'Moataz Maher',
   role: 'Full Stack Engineer',
-  tagline: 'I build the Java backends that keep a business running, and the screens people use on top of them.',
+  tagline: '4+ years building Java and Spring Boot backends that keep a business running, and the Angular and Nuxt screens on top of them.',
   location: 'Alexandria, Egypt',
-  timezone: 'UTC+2',
+  timezone: 'UTC+2, overlaps the whole EU working day',
+  languages: 'Fluent English · native Arabic',
   email: 'moatazmaher1998@gmail.com',
   linkedin: 'https://www.linkedin.com/in/moataz-maher-58a2b8146/',
   github: 'https://github.com/MoatazMaher1998',
@@ -34,9 +35,8 @@ export const job = {
     {
       name: 'AI Platform',
       points: [
-        'Built and run the Spring WebFlux API gateway: the single front door for all traffic to an agentic AI platform used by enterprise clients.',
-        'Built a RabbitMQ accounting service that every novomind product reports to, and Redis caching in front of slow Azure calls.',
-        'Built Apache Superset dashboards on custom PostgreSQL views for live operational numbers.',
+        'Built and maintain the Spring WebFlux API gateway: the single front door for all traffic to an agentic AI platform used by enterprise clients.',
+        'Built a generic accounting service on RabbitMQ, integrated with novomind\'s products, and Redis caching in front of slow Azure calls.',
       ],
     },
     {
@@ -50,7 +50,7 @@ export const job = {
       name: 'iMarket',
       points: [
         'Connected the platform to nine marketplaces, including Amazon, eBay, Otto, Kaufland, Allegro and Bol.com.',
-        'Built the Angular 16–19 frontend with Jest tests, cut build time by 25%, and mentored junior developers.',
+        'Built frontend features in Angular 16–19 with Jest tests, cut build time by 25%, and mentored junior developers.',
       ],
     },
     {
@@ -72,15 +72,16 @@ export type Project = {
   stack: string[]
   link?: { href: string, label: string }
   note?: string
-  image?: { src: string, alt: string, caption: string }
+  image?: { src: string, alt: string, caption: string, wide?: boolean }
+  compact?: boolean
 }
 
 export const projects: Project[] = [
   {
     name: 'Piranha Factory System',
-    role: 'Freelance · designed and built it',
-    period: 'Nov 2026 – now',
-    summary: 'The ERP that replaced the Excel workbooks running a swimwear factory in Alexandria. Orders, cutting, the factory floor, warehouse, payroll and the cash book, in one place.',
+    role: 'For my family\'s swimwear factory · designed and built it',
+    period: 'Nov 2026 · in daily use',
+    summary: 'The ERP that replaced the factory\'s Excel workbooks. Orders, cutting, the factory floor, warehouse, payroll and the cash book now live in one place, used every day.',
     points: [
       'Nine modules, with access set per person: which modules they open and which actions they can take inside each.',
       'Prices are suggested from a factory hourly rate the system works out itself; payroll handles monthly, weekly, daily and per-piece pay.',
@@ -98,7 +99,7 @@ export const projects: Project[] = [
   {
     name: 'Marshia Store',
     role: 'Freelance · full build',
-    period: 'Nov 2026 – now',
+    period: 'Nov 2026 · in daily use',
     summary: 'Online store for Marshia, a modest-fashion brand from Alexandria, in English and Arabic.',
     points: [
       'Catalogue with filters by size, colour, price and fabric; bag, wishlist, accounts, cash on delivery and order tracking.',
@@ -114,6 +115,24 @@ export const projects: Project[] = [
     },
   },
   {
+    name: 'Atelier Privé',
+    role: 'Freelance',
+    period: 'Jun 2026',
+    summary: 'Storefront and admin dashboard for a fashion label. Customers browse and order; the owner gets an email and fulfils by hand.',
+    points: [
+      'Spring Boot 4.1 backend, two Angular apps (shop and admin) and PostgreSQL, all on one VPS with Docker Compose.',
+      'Caddy in front for automatic HTTPS and routing, so every app calls the API on its own origin: no CORS to configure.',
+      'Daily database dumps, and the public order endpoint rate-limited per IP.',
+    ],
+    stack: ['Spring Boot', 'Angular', 'PostgreSQL', 'Docker Compose', 'Caddy'],
+    link: { href: 'https://atelier-prive-frontend.onrender.com/', label: 'preview site' },
+    image: {
+      src: 'work/atelier.webp',
+      alt: 'Atelier Privé storefront home page with a hero photo and Shop now button',
+      caption: 'The storefront (preview server; it can take a few seconds to wake up).',
+    },
+  },
+  {
     name: 'SkillSouq',
     role: 'Part-time · the whole backend',
     period: 'Jan – Oct 2026',
@@ -125,9 +144,16 @@ export const projects: Project[] = [
     ],
     stack: ['Spring Boot', 'PostgreSQL', 'Flyway', 'Stripe', 'Wise', 'Daily.co', 'Render'],
     link: { href: 'https://app.skillsouq.com/', label: 'app.skillsouq.com' },
+    image: {
+      src: 'work/skillsouq.webp',
+      alt: 'SkillSouq home page: live training for the energy sector, with course search',
+      caption: 'The learner app (my backend behind it).',
+      wide: true,
+    },
   },
   {
     name: 'EatsAndBeats',
+    compact: true,
     role: 'Part-time · backend',
     period: 'Mar 2025 – Sep 2026',
     summary: 'Restaurant discovery and reservations. I built the Spring Boot backend and later worked on the reservations site.',
@@ -146,6 +172,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Sigma warehouse backend',
+    compact: true,
     role: 'Freelance · backend',
     period: 'Mar – Apr 2026',
     summary: 'Inventory system used inside Sigma Petroleum Services.',
@@ -161,18 +188,20 @@ export const skills: { group: string, items: string }[] = [
   { group: 'Backend', items: 'Java, Spring Boot, WebFlux, Spring Security, JPA / Hibernate, Flyway, RabbitMQ, Redis' },
   { group: 'Frontend', items: 'Angular 16–19, Nuxt.js, Vue.js, TypeScript' },
   { group: 'Data', items: 'PostgreSQL, Elasticsearch, Apache Superset' },
-  { group: 'Shipping it', items: 'Docker, GitLab CI/CD, GitHub Actions, AWS EC2, Render, Linux VPS, NGINX' },
-  { group: 'Plugged in', items: 'Stripe, Wise, Daily.co, OpenAI, Gemini, DeepL, marketplace APIs' },
+  { group: 'Shipping it', items: 'Docker, Kubernetes (deployed services), GitLab CI/CD, GitHub Actions, AWS EC2, Render, Linux VPS, NGINX' },
   { group: 'Testing', items: 'JUnit, Mockito, JaCoCo, Jest, Playwright' },
 ]
 
-export const approach = 'I use Claude every day, with rules: each project starts with a CLAUDE.md that fixes the code structure, the agent runs the build and tests before I look at anything, and I review every diff myself against a checklist that hunts for shortcuts.'
+export const approach = [
+  'I use AI coding tools every day, under rules: every project has a written structure the code must follow, nothing counts as done until the build and tests pass, and I read and own every line that ships.',
+  'I test what matters: unit tests, end-to-end scenarios for backends, and on SkillSouq a 90% coverage gate on every pull request.',
+]
 
 export const education = 'BSc Computer and Communication Engineering, Alexandria University (2016 – 2021)'
 
 export const outside = {
   title: 'Off the clock',
-  text: 'Before code, there was the pool. I swam competitively and raced for Egypt\'s national team, which explains the early mornings and the stubbornness. Piranha, the factory in my first project, is my family\'s swimwear business, so that one is personal.',
+  text: 'Before code, there was the pool. I swam competitively and raced for Egypt\'s national team, which explains the early mornings and the stubbornness. It\'s also why the Piranha project is personal: swimwear is the family business.',
   photos: [
     { src: 'moataz-swimming-3.jpg', alt: 'Moataz swimming butterfly in a race lane' },
     { src: 'moataz-swimming-2.jpg', alt: 'Moataz on the podium holding two trophies' },
