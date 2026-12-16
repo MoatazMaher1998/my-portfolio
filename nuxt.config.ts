@@ -1,58 +1,29 @@
-import vuetify, { transformAssetUrls } from 'vite-plugin-vuetify'
-
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
-  devtools: { enabled: true },
+  devtools: { enabled: false },
 
-  // Static site generation for GitHub Pages
-  ssr: false,
+  // Pre-rendered to static HTML for GitHub Pages (npm run generate).
+  ssr: true,
 
-  css: [
-    'vuetify/lib/styles/main.sass',
-    '@mdi/font/css/materialdesignicons.min.css',
-    '~/assets/styles/main.scss'
-  ],
-
-  build: {
-    transpile: ['vuetify'],
-  },
-
-  modules: [
-    (_options, nuxt) => {
-      nuxt.hooks.hook('vite:extendConfig', (config) => {
-        // @ts-expect-error
-        config.plugins.push(vuetify({ autoImport: true }))
-      })
-    },
-  ],
-
-  vite: {
-    vue: {
-      template: {
-        transformAssetUrls,
-      },
-    },
-  },
+  css: ['~/assets/main.css'],
 
   app: {
-    // Base URL: override via NUXT_APP_BASE_URL env var on GitHub Pages
-    // e.g. set NUXT_APP_BASE_URL=/moataz-maher-portfolio/ if no custom domain
+    // GitHub Pages serves the site under /my-portfolio/ (set in the deploy workflow).
     baseURL: process.env.NUXT_APP_BASE_URL ?? '/',
     head: {
-      title: 'Moataz Maher | Full Stack Engineer',
+      htmlAttrs: { lang: 'en' },
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'description', content: 'Full Stack Engineer with 3+ years of experience building scalable systems. Expert in Java Spring Boot, Angular, Nuxt.js, and cloud deployment.' },
-        { name: 'keywords', content: 'Full Stack Developer, Java, Spring Boot, Angular, Nuxt.js, Vue.js, AWS, Docker' },
-        { property: 'og:title', content: 'Moataz Maher | Full Stack Engineer' },
-        { property: 'og:description', content: 'Full Stack Engineer with 3+ years of experience building scalable systems.' },
-        { property: 'og:type', content: 'website' },
+        { name: 'theme-color', content: '#fafaf7' },
       ],
       link: [
-        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }
-      ]
-    }
-  }
+        { rel: 'icon', type: 'image/svg+xml', href: (process.env.NUXT_APP_BASE_URL ?? '/') + 'favicon.svg' },
+        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
+        { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap' },
+      ],
+    },
+  },
 })

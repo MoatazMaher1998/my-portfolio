@@ -1,9 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "Bash(npx nuxi@latest init:*)",
-      "Bash(where:*)",
-      "Bash(where npm:*)"
-    ]
-  }
-}
