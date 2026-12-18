@@ -3,7 +3,7 @@
 export const profile = {
   name: 'Moataz Maher',
   role: 'Full Stack Engineer',
-  tagline: '4+ years building Java and Spring Boot backends that keep a business running, and the Angular and Nuxt screens on top of them.',
+  tagline: '4.5 years building Java and Spring Boot backends that keep a business running, and the Angular and Nuxt screens on top of them.',
   location: 'Alexandria, Egypt',
   timezone: 'UTC+2, overlaps the whole EU working day',
   languages: 'Fluent English · native Arabic',
