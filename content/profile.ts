@@ -15,7 +15,7 @@ export const profile = {
   available: 'Open to remote roles and freelance projects',
   about: [
     'Hi, I\'m Moataz. By day I\'m a full stack engineer at <a href="https://www.novomind.com/en/">novomind</a>, a German software company, where I\'ve worked since 2022 on everything from an agentic AI platform to marketplace integrations for Amazon and eBay.',
-    'Outside work I build complete systems for small businesses, usually on my own: a factory ERP, an online store, a training platform with payments and live video. I like the whole trip, from the first Figma screen to the server it runs on and the backup email that lands every night.',
+    'Outside work I build complete systems for businesses in Egypt and Germany, usually on my own, and I deal with the owners directly in Arabic or English: a factory ERP, an online store, a German lab-equipment maker\'s website, a training platform with payments and live video. I like the whole trip, from the first Figma screen to the server it runs on and the backup email that lands every night.',
   ],
 }
 
@@ -39,7 +39,7 @@ export const job = {
         'Maintain the Spring WebFlux API gateway: the single front door for all traffic to an agentic AI platform used by enterprise clients.',
         'Built the platform\'s public help center service.',
         'Built a generic accounting service on RabbitMQ, integrated with novomind\'s products, and Redis caching in front of slow Azure calls.',
-        'Ship features and fix bugs across the platform, and take my turn on the weekly support rotation, handling production incidents.',
+        'On the weekly support rota: reproduce the reported issue, trace it through API responses and service logs, ship the fix and verify it after release.',
       ],
     },
     {
@@ -63,7 +63,7 @@ export const job = {
       ],
     },
   ],
-  stack: ['Java', 'Spring Boot', 'WebFlux', 'Angular', 'Nuxt.js', 'PostgreSQL', 'RabbitMQ', 'Redis', 'GitLab CI/CD', 'Kubernetes'],
+  stack: ['Java', 'Spring Boot', 'WebFlux', 'Angular', 'TypeScript', 'Nuxt.js', 'PostgreSQL', 'RabbitMQ', 'Redis', 'GitLab CI/CD', 'Azure DevOps', 'Kubernetes'],
 }
 
 export type Project = {
@@ -83,15 +83,16 @@ export const projects: Project[] = [
   {
     name: 'Piranha Factory System',
     role: 'For my family\'s swimwear factory · designed and built it',
-    period: 'Nov 2026 · in daily use',
+    period: '2026 – now · in daily use',
     summary: 'The ERP that replaced the factory\'s Excel workbooks. Orders, cutting, the factory floor, warehouse, payroll and the cash book now live in one place, used every day.',
     points: [
       'Nine modules, with access set per person: which modules they open and which actions they can take inside each.',
       'Prices are suggested from a factory hourly rate the system works out itself; payroll handles monthly, weekly, daily and per-piece pay.',
       'Nothing is ever deleted. Corrections need a reason, months get closed, and the database is backed up to Google Drive every night.',
       'I designed the whole UI and its design system in Figma before writing the frontend.',
+      'Built a small internal ASP.NET Core Web API in C# for the factory\'s storefront tasks.',
     ],
-    stack: ['Spring Boot', 'Nuxt.js', 'PostgreSQL', 'Docker', 'Figma', 'Linux VPS'],
+    stack: ['Spring Boot', 'Nuxt.js', 'ASP.NET Core', 'C#', 'PostgreSQL', 'Docker', 'Figma', 'Linux VPS'],
     note: 'Behind a login. Happy to show it on a call.',
     image: {
       src: 'work/piranha.webp',
@@ -102,7 +103,7 @@ export const projects: Project[] = [
   {
     name: 'Marshia Store',
     role: 'Freelance · full build',
-    period: 'Nov 2026 · in daily use',
+    period: '2026 – now · in daily use',
     summary: 'Online store for Marshia, a modest-fashion brand from Alexandria, in English and Arabic.',
     points: [
       'Catalogue with filters by size, colour, price and fabric; bag, wishlist, accounts, cash on delivery and order tracking.',
@@ -118,9 +119,26 @@ export const projects: Project[] = [
     },
   },
   {
+    name: 'DragLab',
+    role: 'Freelance · web developer',
+    period: '2026',
+    summary: 'Website for DragLab, a German lab-equipment manufacturer (NanoDrag Technology GmbH, Eschborn), and its sister brands DragMed and DragSys.',
+    points: [
+      'Product catalogue in five languages, with datasheet downloads, quote requests and distributor applications.',
+      'Deployed and run on a Contabo VPS.',
+    ],
+    stack: ['Linux VPS', 'Contabo'],
+    link: { href: 'https://www.drag-lab.de', label: 'drag-lab.de' },
+    image: {
+      src: 'work/draglab.webp',
+      alt: 'DragLab products page showing water stills, water baths, incubators and stirrers',
+      caption: 'The products page.',
+    },
+  },
+  {
     name: 'Atelier Privé',
     role: 'Freelance',
-    period: 'Jun 2026',
+    period: '2026',
     summary: 'Storefront and admin dashboard for a fashion label. Customers browse and order; the owner gets an email and fulfils by hand.',
     points: [
       'Spring Boot 4.1 backend, two Angular apps (shop and admin) and PostgreSQL, all on one VPS with Docker Compose.',
@@ -138,7 +156,7 @@ export const projects: Project[] = [
   {
     name: 'SkillSouq',
     role: 'Part-time · the whole backend',
-    period: 'Jan – Oct 2026',
+    period: '2026',
     summary: 'Live training for the energy sector: instructors teach over video, learners pay by card, instructors get paid in their own currency.',
     points: [
       'Stripe for payments and Wise for payouts, behind one payment-provider interface, with idempotency so a retry never charges twice.',
@@ -157,15 +175,15 @@ export const projects: Project[] = [
   {
     name: 'EatsAndBeats',
     compact: true,
-    role: 'Part-time · backend',
-    period: 'Mar 2025 – Sep 2026',
-    summary: 'Restaurant discovery and reservations. I built the Spring Boot backend and later worked on the reservations site.',
+    role: 'Part-time · full stack',
+    period: '2025',
+    summary: 'Restaurant discovery and reservations. I built the Spring Boot backend and later worked on the Next.js web version on Vercel.',
     points: [
       'Fuzzy and location-based search for restaurants and dishes with Elasticsearch.',
       'Vouchers with global, per-user and per-restaurant rules; refresh-token rotation; an API shaped together with the Flutter team.',
       'Shipped on AWS EC2 with Docker, NGINX and HTTPS, then moved everything to Render.',
     ],
-    stack: ['Spring Boot', 'PostgreSQL', 'Elasticsearch', 'Docker', 'AWS EC2'],
+    stack: ['Spring Boot', 'Next.js', 'PostgreSQL', 'Elasticsearch', 'Docker', 'AWS EC2', 'Vercel'],
     link: { href: 'https://eatsandbeats.com', label: 'eatsandbeats.com' },
     image: {
       src: 'work/eats.webp',
@@ -177,7 +195,7 @@ export const projects: Project[] = [
     name: 'Sigma warehouse backend',
     compact: true,
     role: 'Freelance · backend',
-    period: 'Mar – Apr 2026',
+    period: '2026',
     summary: 'Inventory system used inside Sigma Petroleum Services.',
     points: [
       'One approval workflow for creating, editing and deleting anything, with a full audit trail. New record types plug in through a service registry.',
@@ -188,15 +206,15 @@ export const projects: Project[] = [
 ]
 
 export const skills: { group: string, items: string }[] = [
-  { group: 'Backend', items: 'Java, Spring Boot, WebFlux, Spring Security, JPA / Hibernate, Flyway, RabbitMQ, Redis' },
-  { group: 'Frontend', items: 'Angular 16–19, Nuxt.js, Vue.js, TypeScript' },
+  { group: 'Backend', items: 'Java, Spring Boot, WebFlux, Spring Security, JPA / Hibernate, Flyway, RabbitMQ, Redis, C# / ASP.NET Core Web API' },
+  { group: 'Frontend', items: 'Angular 16–19, TypeScript, Nuxt.js, Next.js, Vue.js' },
   { group: 'Data', items: 'PostgreSQL, Elasticsearch, Apache Superset' },
-  { group: 'Shipping it', items: 'Docker, Kubernetes (deployed services), GitLab CI/CD, GitHub Actions, AWS EC2, Render, Linux VPS, NGINX' },
+  { group: 'Shipping it', items: 'Docker, Kubernetes (deployed services), GitLab CI/CD, Azure DevOps, GitHub Actions, AWS EC2, Vercel, Render, Linux VPS, NGINX' },
   { group: 'Testing', items: 'JUnit, Mockito, JaCoCo, Jest, Playwright' },
 ]
 
 export const approach = [
-  'I use AI coding tools every day, under rules: every project has a written structure the code must follow, nothing counts as done until the build and tests pass, and I read and own every line that ships.',
+  'I use Claude Code every day, at novomind and on my own subscription for my projects, under rules: every project has a written structure the code must follow, nothing counts as done until the build and tests pass, and I read and own every line that ships.',
   'I test what matters: unit tests, end-to-end scenarios for backends, and on SkillSouq a 90% coverage gate on every pull request.',
 ]
 
