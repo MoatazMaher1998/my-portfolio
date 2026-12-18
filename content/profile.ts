@@ -11,7 +11,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/moataz-maher-58a2b8146/',
   github: 'https://github.com/MoatazMaher1998',
   website: 'https://mmaher.cloud',
-  cv: 'Moataz_Maher_CV.pdf',
+  cv: 'Moataz_Maher_Farhoud_Senior_Full_Stack_Engineer_CV.pdf',
   available: 'Open to remote roles and freelance projects',
   about: [
     'Hi, I\'m Moataz. By day I\'m a senior full stack engineer at <a href="https://www.novomind.com/en/">novomind</a>, a German software company, where I\'ve worked since 2022 on everything from an agentic AI platform to marketplace integrations for Amazon and eBay. I\'m on the weekly support rota there, taking production incidents from the first report to a verified fix.',
