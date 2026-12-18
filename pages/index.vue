@@ -21,13 +21,13 @@
       </nav>
 
       <p class="status"><span class="dot" aria-hidden="true" />{{ profile.available }}</p>
-      <p><a class="btn" :href="`mailto:${profile.email}`">Email me</a></p>
+      <p><a class="btn" :href="`mailto:${profile.email}`" data-goatcounter-click="email-button" data-goatcounter-title="Email me button">Email me</a></p>
 
       <ul class="contact">
         <li><a :href="`mailto:${profile.email}`">✉ {{ profile.email }}</a></li>
-        <li><a :href="profile.linkedin" target="_blank" rel="noopener">LinkedIn ↗</a></li>
-        <li><a :href="profile.github" target="_blank" rel="noopener">GitHub ↗</a></li>
-        <li><a :href="asset(profile.cv)" target="_blank">CV (PDF) ↗</a></li>
+        <li><a :href="profile.linkedin" target="_blank" rel="noopener" data-goatcounter-click="linkedin" data-goatcounter-title="LinkedIn">LinkedIn ↗</a></li>
+        <li><a :href="profile.github" target="_blank" rel="noopener" data-goatcounter-click="github" data-goatcounter-title="GitHub">GitHub ↗</a></li>
+        <li><a :href="asset(profile.cv)" target="_blank" data-goatcounter-click="cv-download" data-goatcounter-title="CV download" data-goatcounter-no-session="1">CV (PDF) ↗</a></li>
       </ul>
       <p class="where">{{ profile.location }} · {{ profile.timezone }}<br>{{ profile.languages }}</p>
     </header>
