@@ -141,11 +141,11 @@ export const projects: Project[] = [
     period: '2026',
     summary: 'Storefront and admin dashboard for a fashion label. Customers browse and order; the owner gets an email and fulfils by hand.',
     points: [
-      'Spring Boot 4.1 backend, two Angular apps (shop and admin) and PostgreSQL, all on one VPS with Docker Compose.',
+      'ASP.NET Core Web API in C#, two Angular apps (shop and admin) and PostgreSQL, all on one VPS with Docker Compose.',
       'Caddy in front for automatic HTTPS and routing, so every app calls the API on its own origin: no CORS to configure.',
       'Daily database dumps, and the public order endpoint rate-limited per IP.',
     ],
-    stack: ['Spring Boot', 'Angular', 'PostgreSQL', 'Docker Compose', 'Caddy'],
+    stack: ['ASP.NET Core', 'C#', 'Angular', 'PostgreSQL', 'Docker Compose', 'Caddy'],
     link: { href: 'https://atelier-prive-frontend.onrender.com/', label: 'preview site' },
     image: {
       src: 'work/atelier.webp',
@@ -206,7 +206,7 @@ export const projects: Project[] = [
 ]
 
 export const skills: { group: string, items: string }[] = [
-  { group: 'Backend', items: 'Java, Spring Boot, WebFlux, Spring Security, JPA / Hibernate, Flyway, RabbitMQ, Redis, C# / ASP.NET Core Web API' },
+  { group: 'Backend', items: 'Java, Spring Boot, WebFlux, Spring Security, JPA / Hibernate, Flyway, RabbitMQ, Redis, C#, ASP.NET Core Web API' },
   { group: 'Frontend', items: 'Angular 16–19, TypeScript, Nuxt.js, Next.js, Vue.js' },
   { group: 'Data', items: 'PostgreSQL, Elasticsearch, Apache Superset' },
   { group: 'Shipping it', items: 'Docker, Kubernetes (deployed services), GitLab CI/CD, Azure DevOps, GitHub Actions, AWS EC2, Vercel, Render, Linux VPS, NGINX' },
