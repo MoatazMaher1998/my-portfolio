@@ -92,8 +92,8 @@
           <p v-if="p.note" class="foot note">{{ p.note }}</p>
         </article>
 
-        <h3 class="also-title">Smaller engagements</h3>
-        <ul class="also">
+        <h3 v-if="projects.some(x => x.compact)" class="also-title">Smaller engagements</h3>
+        <ul v-if="projects.some(x => x.compact)" class="also">
           <li v-for="p in projects.filter(x => x.compact)" :key="p.name">
             <p class="also-head">
               <a v-if="p.link" :href="p.link.href" target="_blank" rel="noopener"><strong>{{ p.name }} ↗</strong></a>
@@ -148,10 +148,10 @@ const base = useRuntimeConfig().app.baseURL.replace(/\/$/, '')
 const asset = (p: string) => `${base}/${p}`
 
 useHead({
-  title: 'Moataz Maher · Full Stack Engineer (Java, Spring Boot, Angular, Nuxt)',
+  title: 'Moataz Maher · Senior Full Stack Engineer (Java, Spring Boot, Angular, .NET)',
   meta: [
-    { name: 'description', content: 'Full stack engineer at novomind in Alexandria, Egypt. Java and Spring Boot backends, Angular and Nuxt frontends. Open to remote roles and freelance projects.' },
-    { property: 'og:title', content: 'Moataz Maher · Full Stack Engineer' },
+    { name: 'description', content: 'Senior full stack engineer at novomind in Alexandria, Egypt. Java, Spring Boot and ASP.NET Core backends, Angular frontends, production support. Native Arabic, fluent English.' },
+    { property: 'og:title', content: 'Moataz Maher · Senior Full Stack Engineer' },
     { property: 'og:description', content: 'Java and Spring Boot backends, Angular and Nuxt frontends. Full stack engineer at novomind.' },
     { property: 'og:type', content: 'website' },
     { property: 'og:image', content: 'https://mmaher.cloud/moataz.jpg' },

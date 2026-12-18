@@ -2,8 +2,8 @@
 
 export const profile = {
   name: 'Moataz Maher',
-  role: 'Full Stack Engineer',
-  tagline: '4.5 years building Java and Spring Boot backends that keep a business running, and the Angular and Nuxt screens on top of them.',
+  role: 'Senior Full Stack Engineer',
+  tagline: '4.5 years building and supporting production systems in Java, Spring Boot, Angular and ASP.NET Core.',
   location: 'Alexandria, Egypt',
   timezone: 'UTC+2, overlaps the whole EU working day',
   languages: 'Fluent English · native Arabic',
@@ -14,16 +14,16 @@ export const profile = {
   cv: 'Moataz_Maher_CV.pdf',
   available: 'Open to remote roles and freelance projects',
   about: [
-    'Hi, I\'m Moataz. By day I\'m a full stack engineer at <a href="https://www.novomind.com/en/">novomind</a>, a German software company, where I\'ve worked since 2022 on everything from an agentic AI platform to marketplace integrations for Amazon and eBay.',
-    'Outside work I build complete systems for businesses in Egypt and Germany, usually on my own, and I deal with the owners directly in Arabic or English: a factory ERP, an online store, a German lab-equipment maker\'s website, a training platform with payments and live video. I like the whole trip, from the first Figma screen to the server it runs on and the backup email that lands every night.',
+    'Hi, I\'m Moataz. By day I\'m a senior full stack engineer at <a href="https://www.novomind.com/en/">novomind</a>, a German software company, where I\'ve worked since 2022 on everything from an agentic AI platform to marketplace integrations for Amazon and eBay. I\'m on the weekly support rota there, taking production incidents from the first report to a verified fix.',
+    'Outside work I build complete systems for businesses in Egypt and Germany, usually on my own, and I deal with the owners directly in Arabic or English: a factory ERP, two online stores (one on ASP.NET Core and Angular), a German lab-equipment maker\'s website, a training platform with payments and live video. I like the whole trip, from the first Figma screen to the server it runs on and the backup email that lands every night.',
   ],
 }
 
 export const job = {
   company: 'novomind',
   companyUrl: 'https://www.novomind.com/en/',
-  role: 'Full Stack Engineer',
-  period: 'Jul 2022 – present',
+  role: 'Senior Full Stack Engineer',
+  period: 'Jul 2022 – present · Senior since Dec 2026',
   place: 'Alexandria office · HQ in Hamburg',
   summary: 'novomind makes commerce and customer service software for retailers and enterprises. I\'ve worked across four of its product teams.',
   links: [
@@ -38,8 +38,8 @@ export const job = {
       points: [
         'Maintain the Spring WebFlux API gateway: the single front door for all traffic to an agentic AI platform used by enterprise clients.',
         'Built the platform\'s public help center service.',
-        'Built a generic accounting service on RabbitMQ, integrated with novomind\'s products, and Redis caching in front of slow Azure calls.',
-        'On the weekly support rota: reproduce the reported issue, trace it through API responses and service logs, ship the fix and verify it after release.',
+        'Built a generic accounting microservice on RabbitMQ that other novomind products plug into, and Redis caching in front of slow Azure calls.',
+        'On the weekly support rota: reproduce the reported issue, trace it through API responses and service logs to the root cause, ship the fix and verify it after release.',
       ],
     },
     {
@@ -81,26 +81,6 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    name: 'Piranha Factory System',
-    role: 'For my family\'s swimwear factory · designed and built it',
-    period: '2026 – now · in daily use',
-    summary: 'The ERP that replaced the factory\'s Excel workbooks. Orders, cutting, the factory floor, warehouse, payroll and the cash book now live in one place, used every day.',
-    points: [
-      'Nine modules, with access set per person: which modules they open and which actions they can take inside each.',
-      'Prices are suggested from a factory hourly rate the system works out itself; payroll handles monthly, weekly, daily and per-piece pay.',
-      'Nothing is ever deleted. Corrections need a reason, months get closed, and the database is backed up to Google Drive every night.',
-      'I designed the whole UI and its design system in Figma before writing the frontend.',
-      'Built a small internal ASP.NET Core Web API in C# for the factory\'s storefront tasks.',
-    ],
-    stack: ['Spring Boot', 'Nuxt.js', 'ASP.NET Core', 'C#', 'PostgreSQL', 'Docker', 'Figma', 'Linux VPS'],
-    note: 'Behind a login. Happy to show it on a call.',
-    image: {
-      src: 'work/piranha.webp',
-      alt: 'Piranha Factory System owner dashboard showing orders by status, workers on the floor and money owed',
-      caption: 'The owner\'s dashboard, from my Figma file (sample data).',
-    },
-  },
-  {
     name: 'Marshia Store',
     role: 'Freelance · full build',
     period: '2026 – now · in daily use',
@@ -136,6 +116,27 @@ export const projects: Project[] = [
     },
   },
   {
+    name: 'Piranha Factory System',
+    role: 'Full stack developer · my family\'s swimwear factory',
+    period: '2026 – now · in daily use',
+    summary: 'The ERP that replaced the factory\'s Excel workbooks. Orders, cutting, the factory floor, warehouse, payroll and the cash book now live in one place, used every day.',
+    points: [
+      'Nine modules, with access set per person: which modules they open and which actions they can take inside each.',
+      'Prices are suggested from a factory hourly rate the system works out itself; payroll handles monthly, weekly, daily and per-piece pay.',
+      'Nothing is ever deleted. Corrections need a reason, months get closed, and the database is backed up to Google Drive every night.',
+      'I designed the whole UI and its design system in Figma before writing the frontend.',
+      'Built a small internal ASP.NET Core Web API in C# for the factory\'s storefront tasks.',
+    ],
+    stack: ['Spring Boot', 'Nuxt.js', 'ASP.NET Core', 'C#', 'PostgreSQL', 'Docker', 'Figma', 'Linux VPS'],
+    link: { href: 'https://factory.piranha-swimming.com', label: 'factory.piranha-swimming.com' },
+    note: 'Behind a login. Happy to show it on a call.',
+    image: {
+      src: 'work/piranha.webp',
+      alt: 'Piranha Factory System owner dashboard showing orders by status, workers on the floor and money owed',
+      caption: 'The owner\'s dashboard, from my Figma file (sample data).',
+    },
+  },
+  {
     name: 'Atelier Privé',
     role: 'Freelance',
     period: '2026',
@@ -150,7 +151,7 @@ export const projects: Project[] = [
     image: {
       src: 'work/atelier.webp',
       alt: 'Atelier Privé storefront home page with a hero photo and Shop now button',
-      caption: 'The storefront.',
+      caption: 'The live storefront.',
     },
   },
   {
@@ -174,7 +175,6 @@ export const projects: Project[] = [
   },
   {
     name: 'EatsAndBeats',
-    compact: true,
     role: 'Part-time · full stack',
     period: '2025',
     summary: 'Restaurant discovery and reservations. I built the Spring Boot backend and later worked on the Next.js web version on Vercel.',
@@ -188,12 +188,11 @@ export const projects: Project[] = [
     image: {
       src: 'work/eats.webp',
       alt: 'EatsAndBeats reservations website home page',
-      caption: 'The reservations site.',
+      caption: 'The Next.js web version.',
     },
   },
   {
     name: 'Sigma warehouse backend',
-    compact: true,
     role: 'Freelance · backend',
     period: '2026',
     summary: 'Inventory system used inside Sigma Petroleum Services.',
@@ -202,15 +201,22 @@ export const projects: Project[] = [
       'JWT with refresh-token rotation and IP rate limiting, stricter on login.',
     ],
     stack: ['Spring Boot', 'PostgreSQL', 'Spring Security', 'Flyway'],
+    link: { href: 'https://code-crafters-sigma.onrender.com/#/login', label: 'internal tool login' },
+    image: {
+      src: 'work/sigma.webp',
+      alt: 'Sigma Petroleum Services inventory system sign-in screen',
+      caption: 'Sign-in screen. It is an internal tool, so the rest is behind a login.',
+    },
   },
 ]
 
 export const skills: { group: string, items: string }[] = [
-  { group: 'Backend', items: 'Java, Spring Boot, WebFlux, Spring Security, JPA / Hibernate, Flyway, RabbitMQ, Redis, C#, ASP.NET Core Web API' },
-  { group: 'Frontend', items: 'Angular 16–19, TypeScript, Nuxt.js, Next.js, Vue.js' },
-  { group: 'Data', items: 'PostgreSQL, Elasticsearch, Apache Superset' },
+  { group: 'Languages', items: 'Java, C#, TypeScript, JavaScript, SQL, HTML, CSS' },
+  { group: 'Backend', items: 'Spring Boot, WebFlux, ASP.NET Core Web API, REST APIs, microservices, Spring Security, RabbitMQ, Redis' },
+  { group: 'Frontend', items: 'Angular 16–19, Nuxt.js, Next.js, Vue.js' },
+  { group: 'Data', items: 'PostgreSQL, Elasticsearch, JPA / Hibernate, Flyway, Apache Superset' },
   { group: 'Shipping it', items: 'Docker, Kubernetes (deployed services), GitLab CI/CD, Azure DevOps, GitHub Actions, AWS EC2, Vercel, Render, Linux VPS, NGINX' },
-  { group: 'Testing', items: 'JUnit, Mockito, JaCoCo, Jest, Playwright' },
+  { group: 'Testing', items: 'JUnit, Mockito, JaCoCo, Jest, Playwright, automated and regression testing' },
 ]
 
 export const approach = [
