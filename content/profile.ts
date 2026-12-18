@@ -146,11 +146,11 @@ export const projects: Project[] = [
       'Daily database dumps, and the public order endpoint rate-limited per IP.',
     ],
     stack: ['ASP.NET Core', 'C#', 'Angular', 'PostgreSQL', 'Docker Compose', 'Caddy'],
-    link: { href: 'https://atelier-prive-frontend.onrender.com/', label: 'preview site' },
+    link: { href: 'https://atelierprive.online/', label: 'atelierprive.online' },
     image: {
       src: 'work/atelier.webp',
       alt: 'Atelier Privé storefront home page with a hero photo and Shop now button',
-      caption: 'The storefront (preview server; it can take a few seconds to wake up).',
+      caption: 'The storefront.',
     },
   },
   {
